@@ -15,7 +15,6 @@ import {
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { buttonVariants } from "./ui/button";
 import { Menu } from "lucide-react";
-import { ModeToggle } from "./mode-toggle";
 import { Icon } from "./Icons";
 import { Link } from "react-router-dom";
 
@@ -46,7 +45,7 @@ const routeList: RouteProps[] = [
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   return (
-    <header className="sticky border-b-[1px] top-0 z-50 w-full bg-white dark:border-b-slate-700 dark:bg-background">
+    <header className="sticky border-b-[1px] top-0 z-50 w-full glass-nav">
       <NavigationMenu className="mx-auto">
         <NavigationMenuList className="container h-14 px-4 w-screen flex justify-between ">
           <NavigationMenuItem className="font-bold flex relative w-20"> {/* w-20 reserviert Platz, damit das Logo nichts überlagert */}
@@ -62,7 +61,7 @@ export const Navbar = () => {
           <div className="hidden md:flex gap-4">
             <Link
               to="/contact"
-              className={`${buttonVariants({ variant: "default" })} bg-green-600 hover:bg-green-700 text-white font-bold px-6`}
+              className={`${buttonVariants({ variant: "default" })} px-6`}
             >
               Request a Quote
             </Link>
@@ -70,7 +69,6 @@ export const Navbar = () => {
 
           {/* mobile */}
           <span className="flex md:hidden">
-            <ModeToggle />
 
             <Sheet
               open={isOpen}
@@ -145,7 +143,6 @@ export const Navbar = () => {
               Github
             </a>
 
-            <ModeToggle />
           </div>
         </NavigationMenuList>
       </NavigationMenu>

@@ -17,7 +17,7 @@ export const Contact = () => {
           </p>
         </div>
 
-        <Card className="bg-muted/50">
+        <Card className="">
           <CardHeader>
             <CardTitle>Technical Briefing</CardTitle>
           </CardHeader>
@@ -28,14 +28,14 @@ export const Contact = () => {
                 <div className="flex flex-col gap-2 text-left">
                   <label className="text-sm font-medium">First name</label>
                   <input 
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50" 
+                    className="flex h-10 w-full rounded-md border border-input glass-input px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50" 
                     placeholder="Michael" 
                   />
                 </div>
                 <div className="flex flex-col gap-2 text-left">
                   <label className="text-sm font-medium">Last name</label>
                   <input 
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50" 
+                    className="flex h-10 w-full rounded-md border border-input glass-input px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50" 
                     placeholder="Crasselt" 
                   />
                 </div>
@@ -45,14 +45,14 @@ export const Contact = () => {
                 <label className="text-sm font-medium">Email</label>
                 <input 
                   type="email"
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" 
+                  className="flex h-10 w-full rounded-md border border-input glass-input px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" 
                   placeholder="m.crasselt@crasselt-spacetech.com" 
                 />
               </div>
 
               <div className="flex flex-col gap-2 text-left">
                 <label className="text-sm font-medium">Engineering Domain</label>
-                <select className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                <select className="flex h-10 w-full rounded-md border border-input glass-input px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                   <option value="mechanical">Mechanical Design</option>
                   <option value="simulation">CFD Simulation</option>
                   <option value="ai">Embedded Intelligence</option>
@@ -64,12 +64,12 @@ export const Contact = () => {
                 <label className="text-sm font-medium">Project Description</label>
                 <textarea 
                   rows={4}
-                  className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" 
+                  className="flex w-full rounded-md border border-input glass-input px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" 
                   placeholder="Describe your technical requirements..." 
                 />
               </div>
 
-              <Button type="submit" className="w-full bg-green-600 hover:bg-green-700 text-white font-bold">
+              <Button type="submit" className="w-full">
                 Send Message
               </Button>
             </form>

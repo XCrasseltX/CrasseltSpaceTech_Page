@@ -69,30 +69,9 @@
 
 /* *=========== Green theme =========== */
 @layer base {
+  /* shadcn theme colours (dark only) */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 142.1 76.2% 36.3%;
-    --primary-foreground: 355.7 100% 97.3%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 142.1 76.2% 36.3%;
     --radius: 0.5rem;
-  }
-
-  .dark {
     --background: 20 14.3% 4.1%;
     --foreground: 0 0% 95%;
     --card: 24 9.8% 10%;
@@ -122,4 +101,193 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* =============================================================
+   Glassmorphism
+   .glass         floating frosted panel: blurs what is behind it,
+                  soft top-left light edge and a glint that slowly
+                  travels around the border
+   .glass-nav     frosted bar for the sticky navigation
+   .glass-input   frosted field for form inputs
+   .glass-button  green-tinted glass button with glint and glow
+   All colours and tuning values are variables in :root below.
+   ============================================================= */
+@property --glass-glint-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---- Tuning values ---- */
+:root {
+  --glass-blur: 18px;                 /* how strongly the background is blurred behind panels */
+  --glass-glint-speed: 7s;            /* one full lap of the glint around a panel border */
+  --glass-lift: -4px;                 /* hover lift of panels */
+  --glass-button-hue: 142;            /* base hue of buttons (brand green) */
+  --glass-button-glint-speed: 5s;     /* one full lap of the glint around a button border */
+}
+
+/* ---- Theme colours (dark only) ---- */
+:root {
+  --glass-fill-top: rgba(255, 255, 255, 0.07);
+  --glass-fill-bottom: rgba(255, 255, 255, 0.02);
+  --glass-edge-highlight: rgba(255, 255, 255, 0.35);
+  --glass-edge: rgba(255, 255, 255, 0.10);
+  --glass-edge-fade: rgba(255, 255, 255, 0.03);
+  --glass-glint-color: 142 75% 62%;
+  --glass-glint-core: rgba(255, 255, 255, 0.95);
+  --glass-sheen: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --glass-shadow-hover: 0 34px 70px -18px rgba(0, 0, 0, 0.8), 0 0 40px -10px hsl(142 75% 62% / 0.35);
+  --glass-inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --glass-nav-fill: rgba(10, 12, 10, 0.45);
+  --glass-nav-border: rgba(255, 255, 255, 0.08);
+  --glass-input-fill: rgba(0, 0, 0, 0.35);
+  --glass-input-border: rgba(255, 255, 255, 0.10);
+  --glass-button-fill-top: hsl(142 70% 50% / 0.32);
+  --glass-button-fill-bottom: hsl(142 70% 35% / 0.16);
+  --glass-button-text: #f2fff6;
+  --glass-button-glow-alpha: 0.55;
+  --abstract-bg-base: #050706;
+  --abstract-bg-blob-alpha: 0.35;
+  --abstract-bg-dot-color: rgba(255, 255, 255, 0.07);
+  --abstract-bg-vignette: rgba(0, 0, 0, 0.7);
+}
+
+@layer components {
+  /* ---- Panels ---- */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(145deg, var(--glass-fill-top), var(--glass-fill-bottom));
+    backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    border: 1px solid transparent;
+    box-shadow: var(--glass-shadow), var(--glass-inner-highlight);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  /* Border layer: static light edge (bright top-left, fading out) plus the
+     travelling glint; masked so only the 1px ring stays visible */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background:
+      conic-gradient(from var(--glass-glint-angle),
+        transparent 0deg,
+        hsl(var(--glass-glint-color) / 0) 300deg,
+        hsl(var(--glass-glint-color) / 0.9) 335deg,
+        var(--glass-glint-core) 345deg,
+        hsl(var(--glass-glint-color) / 0.9) 352deg,
+        transparent 360deg),
+      linear-gradient(145deg, var(--glass-edge-highlight), var(--glass-edge) 35%, var(--glass-edge-fade) 70%, hsl(var(--glass-glint-color) / 0.25));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: glass-glint var(--glass-glint-speed) linear infinite;
+  }
+
+  /* Soft sheen in the upper-left corner, like light on a glass pane */
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(120% 60% at 0% 0%, var(--glass-sheen), transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .glass:hover {
+    transform: translateY(var(--glass-lift));
+    box-shadow: var(--glass-shadow-hover), var(--glass-inner-highlight);
+  }
+
+  /* ---- Navigation bar ---- */
+  .glass-nav {
+    background: var(--glass-nav-fill);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border-bottom: 1px solid var(--glass-nav-border) !important;
+  }
+
+  /* ---- Form inputs ---- */
+  .glass-input {
+    background: var(--glass-input-fill) !important;
+    backdrop-filter: blur(8px);
+    border-color: var(--glass-input-border) !important;
+  }
+
+  /* ---- Buttons ---- */
+  .glass-button {
+    position: relative;
+    isolation: isolate;
+    color: var(--glass-button-text);
+    font-weight: 600;
+    background: linear-gradient(145deg, var(--glass-button-fill-top), var(--glass-button-fill-bottom));
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    box-shadow:
+      0 10px 28px -10px hsl(var(--glass-button-hue) 70% 45% / var(--glass-button-glow-alpha)),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  }
+
+  /* Border ring: bright green edge plus the travelling white glint */
+  .glass-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background:
+      conic-gradient(from var(--glass-glint-angle),
+        transparent 0deg,
+        transparent 290deg,
+        rgba(255, 255, 255, 0.95) 340deg,
+        transparent 360deg),
+      linear-gradient(145deg, hsl(var(--glass-button-hue) 80% 70% / 0.9), hsl(var(--glass-button-hue) 70% 45% / 0.35));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: glass-glint var(--glass-button-glint-speed) linear infinite;
+  }
+
+  /* Sheen on the upper half of the button */
+  .glass-button::after {
+    content: "";
+    position: absolute;
+    inset: 1px 1px 50% 1px;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .glass-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.15);
+    box-shadow:
+      0 14px 34px -10px hsl(var(--glass-button-hue) 75% 50% / 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  }
+
+  .glass-button:active { transform: translateY(0); filter: brightness(0.95); }
+}
+
+@keyframes glass-glint {
+  to { --glass-glint-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass::before,
+  .glass-button::before { animation: none; }
 }

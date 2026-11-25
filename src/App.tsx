@@ -4,6 +4,7 @@ import { Hero } from "./components/Hero";
 import { HowItWorks } from "./components/HowItWorks";
 import { Navbar } from "./components/Navbar";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { AbstractBackground } from "./components/AbstractBackground";
 import { Services } from "./components/Services";
 import { Team } from "./components/Team";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
@@ -85,6 +86,7 @@ function App() {
     <>
       {/* Das Overlay wacht jetzt über die gesamte App */}
       <WorkInProgressOverlay />
+      <AbstractBackground />
 
       <Router>
         <Navbar /> {/* Bleibt immer oben sichtbar */}

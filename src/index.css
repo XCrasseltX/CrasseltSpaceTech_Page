@@ -64,3 +64,14 @@ html {
     }
   }
 }
+
+/* Slow drift of the AbstractBackground blobs */
+.abstract-bg-blob {
+  animation: abstract-bg-drift ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes abstract-bg-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(6vw, -4vh) scale(1.08); }
+  100% { transform: translate(-4vw, 5vh) scale(0.95); }
+}
