@@ -14,6 +14,7 @@ import {
 
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { buttonVariants } from "./ui/button";
+import { ModeToggle } from "./mode-toggle";
 import { Menu } from "lucide-react";
 import { Icon } from "./Icons";
 import { Link } from "react-router-dom";
@@ -69,6 +70,7 @@ export const Navbar = () => {
 
           {/* mobile */}
           <span className="flex md:hidden">
+            <ModeToggle />
 
             <Sheet
               open={isOpen}
@@ -143,6 +145,7 @@ export const Navbar = () => {
               Github
             </a>
 
+            <ModeToggle />
           </div>
         </NavigationMenuList>
       </NavigationMenu>

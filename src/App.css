@@ -69,9 +69,31 @@
 
 /* *=========== Green theme =========== */
 @layer base {
-  /* shadcn theme colours (dark only) */
+  /* shadcn theme colours: light in :root, dark in .dark (ThemeProvider sets the class on <html>) */
   :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 142.1 76.2% 36.3%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 142.1 76.2% 36.3%;
     --radius: 0.5rem;
+  }
+
+  .dark {
     --background: 20 14.3% 4.1%;
     --foreground: 0 0% 95%;
     --card: 24 9.8% 10%;
@@ -111,7 +133,8 @@
    .glass-nav     frosted bar for the sticky navigation
    .glass-input   frosted field for form inputs
    .glass-button  green-tinted glass button with glint and glow
-   All colours and tuning values are variables in :root below.
+   All colours are variables: light theme in :root, dark theme in .dark;
+   shared tuning values in the first :root block.
    ============================================================= */
 @property --glass-glint-angle {
   syntax: "<angle>";
@@ -128,8 +151,35 @@
   --glass-button-glint-speed: 5s;     /* one full lap of the glint around a button border */
 }
 
-/* ---- Theme colours (dark only) ---- */
+/* ---- Theme colours: light (:root) ---- */
 :root {
+  --glass-fill-top: rgba(255, 255, 255, 0.72);
+  --glass-fill-bottom: rgba(255, 255, 255, 0.42);
+  --glass-edge-highlight: rgba(255, 255, 255, 1);       /* bright top-left part of the border */
+  --glass-edge: rgba(255, 255, 255, 0.7);
+  --glass-edge-fade: rgba(20, 60, 35, 0.08);            /* bottom-right part of the border */
+  --glass-glint-color: 142 70% 42%;                     /* HSL of the travelling glint */
+  --glass-glint-core: rgba(255, 255, 255, 1);           /* bright centre of the glint */
+  --glass-sheen: rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 24px 50px -20px rgba(20, 70, 40, 0.28), 0 2px 6px rgba(20, 70, 40, 0.06);
+  --glass-shadow-hover: 0 32px 60px -20px rgba(20, 70, 40, 0.35), 0 0 36px -12px hsl(142 70% 42% / 0.35);
+  --glass-inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-nav-fill: rgba(255, 255, 255, 0.55);
+  --glass-nav-border: rgba(20, 60, 35, 0.08);
+  --glass-input-fill: rgba(255, 255, 255, 0.55);
+  --glass-input-border: rgba(20, 60, 35, 0.14);
+  --glass-button-fill-top: hsl(142 70% 40% / 0.92);     /* button fill, top-left end of the gradient */
+  --glass-button-fill-bottom: hsl(142 72% 30% / 0.80);  /* button fill, bottom-right end */
+  --glass-button-text: #ffffff;
+  --glass-button-glow-alpha: 0.4;
+  --abstract-bg-base: #eef5f0;                          /* page colour under the blobs */
+  --abstract-bg-blob-alpha: 0.45;
+  --abstract-bg-dot-color: rgba(20, 60, 35, 0.10);
+  --abstract-bg-vignette: rgba(255, 255, 255, 0.55);
+}
+
+/* ---- Theme colours: dark (.dark) ---- */
+.dark {
   --glass-fill-top: rgba(255, 255, 255, 0.07);
   --glass-fill-bottom: rgba(255, 255, 255, 0.02);
   --glass-edge-highlight: rgba(255, 255, 255, 0.35);

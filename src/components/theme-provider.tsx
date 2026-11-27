@@ -22,7 +22,7 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
 export function ThemeProvider({
   children,
-  defaultTheme = "dark",
+  defaultTheme = "system",
   storageKey = "vite-ui-theme",
   ...props
 }: ThemeProviderProps) {
@@ -35,14 +35,17 @@ export function ThemeProvider({
 
     root.classList.remove("light", "dark");
 
+    // "system" follows the device setting and keeps following it while the page is open
+    // (e.g. when the phone switches to dark mode in the evening)
     if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light";
-
-      root.classList.add(systemTheme);
-      return;
+      const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+      const applySystemTheme = () => {
+        root.classList.remove("light", "dark");
+        root.classList.add(darkQuery.matches ? "dark" : "light");
+      };
+      applySystemTheme();
+      darkQuery.addEventListener("change", applySystemTheme);
+      return () => darkQuery.removeEventListener("change", applySystemTheme);
     }
 
     root.classList.add(theme);
